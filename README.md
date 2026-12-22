@@ -68,3 +68,19 @@ The recorded Logon Type was 3, indicating network authentication.
 This correlation increases the investigative significance of the activity. However, it does not independently establish unauthorized access.
 
 Additional review of endpoint telemetry, account activity, and network authentication records is recommended.
+
+### 7. Authentication Event Correlation
+
+The investigation identified three Windows Security Event IDs associated with the suspicious authentication activity:
+
+- Event ID 4625: Failed logon attempts.
+- Event ID 4624: Successful network authentication.
+- Event ID 4740: Account lockout.
+
+The events were associated with the fictional account `j.smith` and source IP address `10.10.20.15`.
+
+The sequence of repeated authentication failures, subsequent successful authentication, and later account lockout warrants additional investigation.
+
+The analyst recommends examining the affected workstation, reviewing the successful authentication session, and correlating domain controller and endpoint security logs.
+
+**Assessment:** Potential credential-related security incident. Unauthorized access remains unconfirmed.
