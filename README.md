@@ -1,55 +1,99 @@
-# SOC Analyst: SIEM Threat Detection & Investigation Lab
+# SOC Incident Investigation & SIEM Threat Detection Lab
 
-## Overview
-A safe, portfolio-ready SOC investigation using fictional Windows Security event data and Splunk Search Processing Language (SPL). The scenario demonstrates authentication monitoring, brute-force detection, timeline analysis, and incident reporting.
+## Project Overview
 
-**Environment:** Windows 11, Splunk Enterprise or Splunk Cloud, simulated CSV data  
-**Scope:** Defensive analysis only. All identities, hosts, and IP addresses are fictional or reserved for documentation.
+This hands-on cybersecurity project demonstrates a Security Operations Center (SOC) investigation using Splunk Enterprise and simulated Windows Security Event Logs.
 
-## Scenario
-Northstar Financial's help desk reports unusual authentication activity involving the fictional account `j.smith`. The SOC analyst reviews Windows Security events to identify repeated failed logons, check for a later successful logon, and document what can and cannot be concluded from the available evidence.
+The objective was to investigate suspicious authentication activity, identify patterns of failed logins, correlate successful logins with account lockouts, and document findings using a structured incident response process.
 
-## Repository contents
-- `data/windows_security_events.csv` — simulated Windows Security events.
-- `splunk/` — SPL searches for failed logons, brute-force patterns, successful logons, and a timeline.
-- `documentation/detection_explanations.md` — explanation of the detections and limitations.
-- `reports/incident_investigation_template.md` — reusable investigation report template.
-- `screenshots/` — add your own screenshots of Splunk searches and results.
+## Tools & Technologies
 
-## Import the dataset into Splunk
-1. Open Splunk Web.
-2. Select **Add Data** → **Upload** and choose `data/windows_security_events.csv`.
-3. Choose an index (for example, `main`) or create a dedicated index such as `soc_lab`.
-4. Set the source type to `csv` (or create a CSV-based source type if your Splunk version requires it).
-5. Confirm the CSV fields are extracted, then finish the import.
-6. Open **Search & Reporting** and run the searches in `splunk/`.
+- Splunk Enterprise
+- Windows 11
+- Windows Security Event Logs
+- Search Processing Language (SPL)
+- GitHub
 
-If you use an index other than `main`, replace `index=main` in each search with your index name.
+## Investigation Scenario
 
-## Important field note
-The dataset includes `EventCode`, `Account_Name`, `Source_Network_Address`, `ComputerName`, `TimeGenerated`, and `Activity`. Splunk may automatically extract CSV headers. If it does not, check the field extraction preview during upload.
+A simulated Windows environment generated repeated authentication failures involving the account `j.smith`.
 
-## Key Windows event IDs
-- **4625:** An account failed to log on.
-- **4624:** An account successfully logged on.
-- **4740:** A user account was locked out.
+The investigation focused on:
 
-A failed logon alone does not prove an attack. Consider the account, source, timing, logon type, host, and surrounding events before drawing a conclusion.
+- Repeated failed login attempts.
+- A subsequent successful network logon.
+- An account lockout event.
+- Additional authentication activity from another source IP address.
 
-## Suggested workflow
-1. Run the failed-login search.
-2. Run the brute-force pattern search and identify repeated attempts.
-3. Check whether a successful logon followed the failures.
-4. Build a timeline and correlate account, source, and host.
-5. Complete the incident report with evidence, confidence, limitations, and recommendations.
+## Key Findings
 
-## Portfolio evidence
-Capture screenshots showing:
-- Imported dataset and extracted fields.
-- Failed logon results.
-- Aggregated failed attempts by source and account.
-- Authentication timeline.
-- Completed incident report (redact anything personal).
+| Windows Event ID | Description | Significance |
+|---|---|---|
+| 4625 | Failed logon | Identified unsuccessful authentication attempts |
+| 4624 | Successful logon | Identified a successful network logon |
+| 4740 | Account locked out | Identified an account lockout event |
+
+### Investigation Results
+
+- Five unique failed login events from `10.10.20.15`.
+- One successful network logon from `10.10.20.15`.
+- One account lockout event recorded on `NSF-DC-01`.
+- One additional failed login from `10.10.20.99`.
+
+**Important:** The dataset contains duplicated records for data-quality validation. Findings above reflect unique events rather than raw duplicated rows.
+
+The activity was suspicious and warranted further investigation. The simulated evidence does not establish that an account was compromised.
+
+## Splunk Detection Queries
+
+The project includes SPL searches for:
+
+1. Failed login detection.
+2. Repeated authentication failure analysis.
+3. Successful login correlation.
+4. Suspicious authentication activity timelines.
+
+See the [`splunk`](splunk/) folder for the queries.
+
+## Incident Investigation Report
+
+The investigation report documents:
+
+- Executive summary.
+- Authentication event analysis.
+- Timeline of suspicious activity.
+- Findings and limitations.
+- Recommended follow-up actions.
+
+See [`reports/incident-investigation.md`](reports/incident-investigation.md).
+
+## Skills Demonstrated
+
+- SIEM log analysis
+- Windows Event ID investigation
+- Authentication threat detection
+- SPL search development
+- Security event correlation
+- Incident documentation
+- Evidence-based investigation
+- Security operations analysis
+
+## Project Structure
+
+```text
+SOC-Incident-Investigation/
+├── data/
+├── splunk/
+├── reports/
+├── documentation/
+└── screenshots/
+```
 
 ## Disclaimer
-This is a simulated educational lab. It does not use real employee data, real credentials, or live attack traffic. Findings should be described as simulated observations, not as a real-world incident.
+
+This project uses fictional, simulated security events for educational and portfolio purposes. No real organization, user account, or security incident is represented.
+
+---
+
+**Author:** Cybersecurity Portfolio Project  
+**Focus:** SOC Operations | SIEM | Threat Detection | Incident Investigation
