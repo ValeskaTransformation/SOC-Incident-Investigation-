@@ -84,3 +84,27 @@ The sequence of repeated authentication failures, subsequent successful authenti
 The analyst recommends examining the affected workstation, reviewing the successful authentication session, and correlating domain controller and endpoint security logs.
 
 **Assessment:** Potential credential-related security incident. Unauthorized access remains unconfirmed.
+
+### SOC Investigation — Account Authentication Activity
+
+**Account:** j.smith  
+**Primary source IP:** 10.10.20.15  
+**Target workstation:** NSF-WS-014  
+**Additional source IP observed:** 10.10.20.99
+
+**Observed activity:**
+1. Five failed authentication events (4625) were observed from 10.10.20.15.
+2. A successful network logon (4624) followed.
+3. An account lockout event (4740) was subsequently recorded on NSF-DC-01.
+4. An additional failed authentication event was observed from 10.10.20.99.
+
+**Initial assessment:** Suspicious authentication activity requiring further investigation. The successful login must be validated before determining whether unauthorized access occurred.
+
+**Next steps:**
+- Verify whether the successful login was authorized.
+- Examine the full 4624 event details.
+- Identify the caller computer associated with Event 4740.
+- Investigate the additional source IP, 10.10.20.99.
+- Correlate authentication events with endpoint and domain-controller logs.
+
+**Status:** Investigation in progress. No confirmed compromise at this stage.
