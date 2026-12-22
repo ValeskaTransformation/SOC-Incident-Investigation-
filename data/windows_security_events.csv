@@ -1,0 +1,13 @@
+TimeGenerated,EventCode,Account_Name,Source_Network_Address,ComputerName,Activity,LogonType,FailureReason
+2026-12-01T09:00:12,4625,j.smith,10.10.20.15,NSF-WS-014,An account failed to log on,3,0xC000006D
+2026-12-01T09:00:35,4625,j.smith,10.10.20.15,NSF-WS-014,An account failed to log on,3,0xC000006A
+2026-12-01T09:00:58,4625,j.smith,10.10.20.15,NSF-WS-014,An account failed to log on,3,0xC000006A
+2026-12-01T09:01:19,4625,j.smith,10.10.20.15,NSF-WS-014,An account failed to log on,3,0xC000006A
+2026-12-01T09:02:03,4625,j.smith,10.10.20.15,NSF-WS-014,An account failed to log on,3,0xC000006A
+2026-12-01T09:03:10,4624,j.smith,10.10.20.15,NSF-WS-014,An account was successfully logged on,3,
+2026-12-01T09:10:44,4625,a.lee,10.10.20.22,NSF-WS-022,An account failed to log on,3,0xC000006A
+2026-12-01T09:11:05,4625,a.lee,10.10.20.22,NSF-WS-022,An account failed to log on,3,0xC000006A
+2026-12-01T09:14:18,4624,a.lee,10.10.20.22,NSF-WS-022,An account was successfully logged on,3,
+2026-12-01T09:22:51,4740,j.smith,10.10.20.15,NSF-DC-01,A user account was locked out,,
+2026-12-01T09:30:00,4624,svc_backup,10.10.20.5,NSF-SRV-03,An account was successfully logged on,5,
+2026-12-01T09:32:17,4625,j.smith,10.10.20.99,NSF-WS-014,An account failed to log on,3,0xC000006A

@@ -1,110 +1,55 @@
-# SOC-Incident-Investigation-
-# SOC Incident Investigation Report
+# SOC Analyst: SIEM Threat Detection & Investigation Lab
 
-**Case ID:** SOC-001  
-**Organization:** Northstar Financial (Simulated)  
-**Investigator:** SOC Analyst  
-**Incident Type:** Suspicious Authentication Activity  
-**Severity:** Medium — Pending Further Investigation  
-**Status:** Investigation in Progress
+## Overview
+A safe, portfolio-ready SOC investigation using fictional Windows Security event data and Splunk Search Processing Language (SPL). The scenario demonstrates authentication monitoring, brute-force detection, timeline analysis, and incident reporting.
 
-### 1. Executive Summary
+**Environment:** Windows 11, Splunk Enterprise or Splunk Cloud, simulated CSV data  
+**Scope:** Defensive analysis only. All identities, hosts, and IP addresses are fictional or reserved for documentation.
 
-During a review of Windows Security logs in Splunk, multiple unsuccessful authentication attempts were identified against the fictional user account `j.smith`.
+## Scenario
+Northstar Financial's help desk reports unusual authentication activity involving the fictional account `j.smith`. The SOC analyst reviews Windows Security events to identify repeated failed logons, check for a later successful logon, and document what can and cannot be concluded from the available evidence.
 
-Five failed login attempts originated from source IP address `10.10.20.15`, followed by a successful authentication event.
+## Repository contents
+- `data/windows_security_events.csv` — simulated Windows Security events.
+- `splunk/` — SPL searches for failed logons, brute-force patterns, successful logons, and a timeline.
+- `documentation/detection_explanations.md` — explanation of the detections and limitations.
+- `reports/incident_investigation_template.md` — reusable investigation report template.
+- `screenshots/` — add your own screenshots of Splunk searches and results.
 
-Additional activity included an account lockout and another failed authentication attempt.
+## Import the dataset into Splunk
+1. Open Splunk Web.
+2. Select **Add Data** → **Upload** and choose `data/windows_security_events.csv`.
+3. Choose an index (for example, `main`) or create a dedicated index such as `soc_lab`.
+4. Set the source type to `csv` (or create a CSV-based source type if your Splunk version requires it).
+5. Confirm the CSV fields are extracted, then finish the import.
+6. Open **Search & Reporting** and run the searches in `splunk/`.
 
-The pattern is consistent with potential password-guessing activity and requires further investigation.
+If you use an index other than `main`, replace `index=main` in each search with your index name.
 
-### 2. Evidence Collected
+## Important field note
+The dataset includes `EventCode`, `Account_Name`, `Source_Network_Address`, `ComputerName`, `TimeGenerated`, and `Activity`. Splunk may automatically extract CSV headers. If it does not, check the field extraction preview during upload.
 
-| Evidence | Finding |
-|---|---|
-| Source IP | 10.10.20.15 |
-| Target account | j.smith |
-| Failed logins | 5 |
-| Successful login | 1 |
-| Account lockout | 1 |
-| Additional failed login | 1 |
-| Windows Event IDs | 4624, 4625, 4740 |
+## Key Windows event IDs
+- **4625:** An account failed to log on.
+- **4624:** An account successfully logged on.
+- **4740:** A user account was locked out.
 
-### 3. Analysis
+A failed logon alone does not prove an attack. Consider the account, source, timing, logon type, host, and surrounding events before drawing a conclusion.
 
-The authentication records indicate repeated failed login attempts followed by successful authentication.
+## Suggested workflow
+1. Run the failed-login search.
+2. Run the brute-force pattern search and identify repeated attempts.
+3. Check whether a successful logon followed the failures.
+4. Build a timeline and correlate account, source, and host.
+5. Complete the incident report with evidence, confidence, limitations, and recommendations.
 
-The account was subsequently locked out, suggesting continued authentication problems.
+## Portfolio evidence
+Capture screenshots showing:
+- Imported dataset and extracted fields.
+- Failed logon results.
+- Aggregated failed attempts by source and account.
+- Authentication timeline.
+- Completed incident report (redact anything personal).
 
-The available evidence raises suspicion of possible password guessing or compromised credentials. However, malicious activity has not been confirmed.
-
-### 4. Recommended Actions
-
-1. Verify whether the successful login was authorized.
-2. Review the user's normal login history.
-3. Investigate the originating workstation.
-4. Review additional authentication and endpoint logs.
-5. Follow organizational procedures for account security and containment if compromise is confirmed.
-
-### 5. Conclusion
-
-The investigation identified suspicious authentication behavior involving account `j.smith`.
-
-Further correlation with endpoint and identity telemetry is necessary to determine whether this activity represents malicious behavior or legitimate user activity.
-
-**Final Assessment:** Suspicious authentication activity identified; compromise not confirmed.
-
-**Tools Used:** Splunk Enterprise, SPL, Windows Security Event Logs.
-
-
-### 6. Successful Authentication Analysis
-
-A successful authentication event (Windows Event ID 4624) was identified at approximately 09:03.
-
-The event involved the same account (`j.smith`) and source IP address (`10.10.20.15`) associated with the earlier failed authentication attempts.
-
-The recorded Logon Type was 3, indicating network authentication.
-
-This correlation increases the investigative significance of the activity. However, it does not independently establish unauthorized access.
-
-Additional review of endpoint telemetry, account activity, and network authentication records is recommended.
-
-### 7. Authentication Event Correlation
-
-The investigation identified three Windows Security Event IDs associated with the suspicious authentication activity:
-
-- Event ID 4625: Failed logon attempts.
-- Event ID 4624: Successful network authentication.
-- Event ID 4740: Account lockout.
-
-The events were associated with the fictional account `j.smith` and source IP address `10.10.20.15`.
-
-The sequence of repeated authentication failures, subsequent successful authentication, and later account lockout warrants additional investigation.
-
-The analyst recommends examining the affected workstation, reviewing the successful authentication session, and correlating domain controller and endpoint security logs.
-
-**Assessment:** Potential credential-related security incident. Unauthorized access remains unconfirmed.
-
-### SOC Investigation — Account Authentication Activity
-
-**Account:** j.smith  
-**Primary source IP:** 10.10.20.15  
-**Target workstation:** NSF-WS-014  
-**Additional source IP observed:** 10.10.20.99
-
-**Observed activity:**
-1. Five failed authentication events (4625) were observed from 10.10.20.15.
-2. A successful network logon (4624) followed.
-3. An account lockout event (4740) was subsequently recorded on NSF-DC-01.
-4. An additional failed authentication event was observed from 10.10.20.99.
-
-**Initial assessment:** Suspicious authentication activity requiring further investigation. The successful login must be validated before determining whether unauthorized access occurred.
-
-**Next steps:**
-- Verify whether the successful login was authorized.
-- Examine the full 4624 event details.
-- Identify the caller computer associated with Event 4740.
-- Investigate the additional source IP, 10.10.20.99.
-- Correlate authentication events with endpoint and domain-controller logs.
-
-**Status:** Investigation in progress. No confirmed compromise at this stage.
+## Disclaimer
+This is a simulated educational lab. It does not use real employee data, real credentials, or live attack traffic. Findings should be described as simulated observations, not as a real-world incident.

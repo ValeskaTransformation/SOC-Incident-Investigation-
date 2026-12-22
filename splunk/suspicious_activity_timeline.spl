@@ -1,0 +1,4 @@
+index=main (EventCode=4624 OR EventCode=4625 OR EventCode=4740)
+| eval event_description=case(EventCode=4625,"Failed logon",EventCode=4624,"Successful logon",EventCode=4740,"Account lockout",true(),"Other")
+| table TimeGenerated event_description EventCode Account_Name Source_Network_Address ComputerName LogonType FailureReason
+| sort 0 TimeGenerated

@@ -1,0 +1,4 @@
+index=main EventCode=4625
+| stats count AS failed_attempts min(TimeGenerated) AS first_seen max(TimeGenerated) AS last_seen values(ComputerName) AS target_hosts BY Account_Name Source_Network_Address
+| where failed_attempts >= 5
+| sort - failed_attempts

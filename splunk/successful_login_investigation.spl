@@ -1,0 +1,4 @@
+index=main (EventCode=4624 OR EventCode=4625)
+| stats count(eval(EventCode=4625)) AS failed_logons count(eval(EventCode=4624)) AS successful_logons min(TimeGenerated) AS first_seen max(TimeGenerated) AS last_seen values(EventCode) AS event_codes BY Account_Name Source_Network_Address ComputerName
+| where failed_logons > 0 AND successful_logons > 0
+| sort - failed_logons
