@@ -32,3 +32,21 @@ The sequence of repeated failed logins followed by a successful login and an acc
 
 ### Conclusion
 This investigation demonstrates how a SOC analyst uses Splunk and Windows Security Event IDs to identify suspicious authentication patterns, correlate events, assess evidence gaps, and recommend appropriate follow-up actions.
+
+## Investigation Limitations and Lessons Learned
+
+### Investigation Limitations
+- The available dataset contained simulated Windows Security events rather than a complete production environment.
+- Process creation and PowerShell activity could not be verified because the relevant events were not available.
+- The source IP addresses require validation against authorized device records.
+- Additional endpoint and domain controller logs would be needed to establish whether unauthorized activity occurred after authentication.
+
+### Lessons Learned
+- Repeated failed logins can indicate suspicious authentication activity.
+- A successful login following failed attempts deserves additional investigation.
+- Event IDs 4624, 4625, and 4740 help analysts correlate authentication activity.
+- Missing logs represent an evidence gap, not proof that suspicious activity did not occur.
+- A SOC analyst should document findings objectively and recommend follow-up actions based on available evidence.
+
+### Final Project Outcome
+This lab provided hands-on practice using Splunk Search Processing Language (SPL), Windows Security Event IDs, event correlation, incident documentation, and evidence-based security analysis.
