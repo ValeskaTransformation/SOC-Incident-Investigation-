@@ -1,40 +1,34 @@
-# Incident Investigation Report
+## Final SOC Investigation Assessment
 
-## Case information
-- Case ID:
-- Analyst:
-- Date/time reviewed:
-- Severity:
-- Status:
+### Incident Summary
+The investigation identified suspicious authentication activity involving the account `j.smith`.
 
-## Executive summary
-Briefly describe the alert, scope, and current assessment.
+### Key Findings
+- Five unique failed login attempts originated from `10.10.20.15`.
+- One successful network logon (Event ID 4624) followed the failed attempts.
+- One account lockout event (Event ID 4740) was identified.
+- One additional failed login attempt originated from `10.10.20.99`.
+- The successful login used Logon Type 3, indicating a network logon.
 
-## Evidence reviewed
-| Timestamp | Event ID | Account | Source IP | Host | Observation |
-|---|---:|---|---|---|---|
+### Additional Security Checks
+The following event searches returned no results in the available dataset:
+- 4688 — Process creation
+- 4720 — User account creation
+- 4728 — Security group membership change
+- 4104 — PowerShell script block logging
+- 1102 — Security audit log cleared
 
-## Investigation steps
-1.
-2.
-3.
+These results indicate that the corresponding activity could not be verified from the available logs. They do not prove that the activity did not occur.
 
-## Findings
-- Confirmed observations:
-- Potential indicators:
-- Alternative explanations:
-- Evidence gaps:
+### SOC Analyst Assessment
+The sequence of repeated failed logins followed by a successful login and an account lockout is suspicious and warrants further investigation. However, the available evidence does not independently confirm account compromise.
 
-## Impact assessment
-Describe affected accounts, systems, and business impact. Do not claim impact that the evidence does not support.
+### Recommended Actions
+1. Validate whether `10.10.20.15` and `10.10.20.99` are authorized devices.
+2. Confirm with the account owner whether the successful login was legitimate.
+3. Review endpoint and domain controller logs for activity after authentication.
+4. Examine the account lockout details and identify the actual caller computer.
+5. Preserve relevant logs and escalate if unauthorized access is confirmed.
 
-## Recommendations
-- Immediate:
-- Short-term:
-- Long-term:
-
-## Conclusion
-State the assessment and confidence level, and explain what additional evidence is needed.
-
-## Appendix
-List SPL searches, data sources, and screenshots.
+### Conclusion
+This investigation demonstrates how a SOC analyst uses Splunk and Windows Security Event IDs to identify suspicious authentication patterns, correlate events, assess evidence gaps, and recommend appropriate follow-up actions.
