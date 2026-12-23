@@ -97,3 +97,64 @@ This project uses fictional, simulated security events for educational and portf
 
 **Author:** Cybersecurity Portfolio Project  
 **Focus:** SOC Operations | SIEM | Threat Detection | Incident Investigation
+
+### Process Creation Log Analysis
+
+A search for Windows Security Event ID 4688 returned zero results in the available Splunk dataset.
+
+Event ID 4688 records process creation activity. Because these events were not available, process execution following the successful authentication could not be verified.
+
+**Recommendation:** Collect additional endpoint telemetry, including process creation events, command-line details, and EDR records, to determine whether suspicious processes executed after authentication.
+
+### User Account Creation Analysis
+
+A Splunk search for Windows Security Event ID 4720 returned zero results.
+
+Event ID 4720 records the creation of a new user account. No account creation activity could be verified using the available dataset.
+
+**Recommendation:** Review additional Windows Security logs, Active Directory audit records, and account management activity to identify any unauthorized account creation.
+
+### PowerShell Activity Analysis
+
+A Splunk search for Windows PowerShell Event ID 4104 returned zero results.
+
+The available dataset did not contain PowerShell script block logging records. Therefore, PowerShell execution and script contents could not be verified.
+
+**Recommendation:** Enable appropriate PowerShell logging and collect endpoint telemetry for future investigations.
+
+## Final SOC Investigation Assessment
+
+### Incident Summary
+
+The investigation identified suspicious authentication activity involving the account `j.smith`.
+
+Splunk analysis revealed five unique failed login attempts from source IP `10.10.20.15`, followed by one successful network logon. An account lockout event was also recorded.
+
+An additional failed login attempt originated from `10.10.20.99`.
+
+### Security Findings
+
+- Event ID 4625: Repeated failed authentication.
+- Event ID 4624: Successful network authentication.
+- Event ID 4740: Account lockout.
+- Event ID 4688: No process creation records available.
+- Event ID 4720: No user account creation records available.
+- Event ID 4728: No global security group addition records available.
+- Event ID 4104: No PowerShell script block records available.
+- Event ID 1102: No Security audit log clearing records available.
+
+### Analyst Assessment
+
+The authentication pattern is suspicious and warrants further investigation. However, the available evidence does not establish whether the successful login was authorized or malicious.
+
+### Recommended Actions
+
+1. Validate the source IP addresses and associated workstations.
+2. Confirm the legitimacy of the successful login with the account owner.
+3. Review additional endpoint and domain controller logs.
+4. Investigate the account lockout details.
+5. Preserve relevant security logs for further analysis.
+
+### Conclusion
+
+This investigation demonstrates the use of Splunk to identify, correlate, and document suspicious Windows authentication activity while recognizing evidence limitations and avoiding unsupported conclusions.
